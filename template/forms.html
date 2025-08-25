@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title%}This is a Forms_Page{% endblock %}
+
+{% block content %}
+{% if data2 %}
+<form action="" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{data2}}
+    <button>submit</button>
+</form>
+{% endif %}
+
+{% endblock content %}

@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title%}This is a Stuent_Details_Page{% endblock %}
+
+{% block content %}
+
+
+<div class="container-fluid">
+    <div class="jumbotron">
+        <table class="table table-strip table-hover table-border text-center table-success text-success">
+
+          
+    <tr>
+        <th>ID</th>
+        <th>Image</th>
+        <th>Name</th>
+        <th>School</th>
+        <th>Class</th>
+        <th>Age</th>
+        <th>Place</th>
+        <th>Marks</th>
+    </tr>
+    {% for i in data %}
+    <tr>
+        <td>{{i.id}}</td>
+        <td><img src="{{ i.S_Image.url }}" alt="" width="100px" height="100px"></td>
+        <td>{{i.S_Name}}</td>
+        <td>{{i.S_School}}</td>
+        <td>{{i.S_Class}}</td>
+        <td>{{i.S_Age}}</td>
+        <td>{{i.S_Place}}</td>
+        <td>{{i.S_Marks}}</td>
+        
+        <td><button><a href="{% url 'delet' i.id %}">Del</a></button>&nbsp;<button>Edit</button></td>
+    </tr>
+    {% endfor %}
+</table>
+    </div>
+</div>
+
+{% endblock content %}
